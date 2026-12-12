@@ -1,0 +1,4 @@
+interface:
+  display_name: "LOTL Sketch"
+  short_description: "Explain a LOTL graph with a sketch"
+  default_prompt: "Use $lotl-sketch to explain how the open project loads a graph."

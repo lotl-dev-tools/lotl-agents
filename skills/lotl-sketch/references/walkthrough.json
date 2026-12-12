@@ -1,0 +1,45 @@
+{
+  "schema": "lotl.sketch/v0.1",
+  "sketch_id": "graph-loading",
+  "title": "How a graph reaches the workspace",
+  "description": "Two points in the flow from opening a project to rendering its graph.",
+  "basis": {
+    "project_id": "demo",
+    "source_snapshot_id": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "graph_manifest_digest": "sha256:a21e7a90c2c8f2678fc71ffce668c4848c72141398a6e650473442fb4102977d"
+  },
+  "presentation": {"default_visible": []},
+  "anchors": {
+    "main-file": {"target": {"kind": "document", "key": {"project_id": "demo", "logical_path": "src/main.rs"}}}
+  },
+  "documents": {},
+  "objects": {},
+  "relationships": {},
+  "changes": {},
+  "highlights": {
+    "entry": {"style": "primary", "targets": [{"anchor": "main-file"}]}
+  },
+  "notes": {
+    "open": {
+      "body": "The entry point selects the project before fetching its current graph.",
+      "attachment": {"kind": "target", "target": {"anchor": "main-file"}, "placement": "above"}
+    },
+    "render": {
+      "body": "Display uses the graph for that selection, not whichever request happens to return last.",
+      "attachment": {"kind": "viewport", "corner": "top_left"}
+    }
+  },
+  "walkthroughs": {
+    "loading": {
+      "title": "From selection to display",
+      "steps": [
+        {"id": "open-project", "title": "Select the project", "view": {"scope": "project"}, "focus": {"anchor": "main-file"}, "analysis": null, "visible": ["entry", "open"]},
+        {"id": "render-graph", "title": "Show the selected graph", "view": {"scope": "project"}, "focus": null, "analysis": null, "visible": ["render"]}
+      ]
+    }
+  },
+  "provenance": {
+    "author": {"kind": "agent", "id": "lotl-agent"},
+    "created_with": {"name": "LOTL MCP", "version": "1"}
+  }
+}
