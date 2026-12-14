@@ -1,0 +1,6 @@
+interface:
+  display_name: "LOTL Walkthrough"
+  short_description: "Publish a guided code walkthrough in LOTL"
+  default_prompt: "Use $lotl-walkthrough to walk through how the open project loads a graph."
+policy:
+  allow_implicit_invocation: false

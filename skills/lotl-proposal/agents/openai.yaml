@@ -1,0 +1,6 @@
+interface:
+  display_name: "LOTL Proposal"
+  short_description: "Compare several file-level plans in LOTL"
+  default_prompt: "Use $lotl-proposal to compare approaches to the feature we just discussed."
+policy:
+  allow_implicit_invocation: false

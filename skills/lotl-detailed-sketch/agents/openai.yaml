@@ -1,0 +1,6 @@
+interface:
+  display_name: "LOTL Detailed Sketch"
+  short_description: "Publish a design with proposed functions and types"
+  default_prompt: "Use $lotl-detailed-sketch to expand the approved outline into a detailed design."
+policy:
+  allow_implicit_invocation: false

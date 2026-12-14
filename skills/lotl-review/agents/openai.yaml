@@ -1,0 +1,6 @@
+interface:
+  display_name: "LOTL Review"
+  short_description: "Review the open project's architecture in LOTL"
+  default_prompt: "Use $lotl-review to review the architecture of the open LOTL project."
+policy:
+  allow_implicit_invocation: false

@@ -1,4 +1,6 @@
 interface:
   display_name: "LOTL Sketch"
-  short_description: "Explain a LOTL graph with a sketch"
-  default_prompt: "Use $lotl-sketch to explain how the open project loads a graph."
+  short_description: "Publish a file-level plan in LOTL"
+  default_prompt: "Use $lotl-sketch to sketch the file-level plan we just discussed."
+policy:
+  allow_implicit_invocation: false

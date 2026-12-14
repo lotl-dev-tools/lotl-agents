@@ -1,7 +1,6 @@
 # LOTL agent skills
 
-`lotl-sketch` lets a local Codex session create a sketch in the LOTL project you
-are viewing. The skill contains instructions, not credentials. The desktop
+LOTL skills work with the scanned project you are viewing in LOTL Desktop. The desktop
 checks your project’s **Allow agent access** policy and talks to the hosted API
 using its own signed-in session. Existing manual MCP tokens still work.
 
@@ -13,15 +12,16 @@ grants a beta account.
 
 On a compatible installed desktop package, choose **Connect Codex** when LOTL
 first opens, or go to **Settings → Desktop → Agent setup**. This installs the bundled
-skill and registers the connector without turning on access for any project.
-LOTL won't replace another connector named `lotl` or overwrite a different
-`lotl-sketch` skill.
+skills and registers the connector. Project access is controlled in LOTL Desktop.
+Setup preserves customized skills and existing connector configurations.
 
 For manual setup, from a checkout you intend to keep:
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
-ln -s "$PWD/skills/lotl-sketch" "$HOME/.agents/skills/lotl-sketch"
+for skill in lotl-sketch lotl-detailed-sketch lotl-proposal lotl-walkthrough lotl-review lotl-catalogue; do
+    ln -sT "$PWD/skills/$skill" "$HOME/.agents/skills/$skill"
+done
 codex mcp add lotl --env "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" -- lotl-desktop --agent-stdio
 ```
 
@@ -32,11 +32,19 @@ Linux user session; it is not a remote MCP URL.
 
 Open a scanned project in LOTL Desktop with its local checkout attached and
 enable agent access there or via the desktop default. Start a new Codex session
-and try: **“Use $lotl-sketch to explain how this project loads a graph.”**
-Open **Sketches → Refresh** in LOTL to see the result.
+and invoke a skill by name.
 
-For a scanned hosted project, ask the agent to **“Set up the LOTL project
-catalogue for the project I have open.”** Review the result in **Settings →
+| Codex invocation | Result |
+| --- | --- |
+| `$lotl-sketch` | Publish one file-level plan. |
+| `$lotl-detailed-sketch` | Expand a plan with proposed functions, types, and relationships. |
+| `$lotl-proposal` | Publish competing file-level plans for the same feature. |
+| `$lotl-walkthrough` | Publish an ordered walkthrough of a flow or proposal. |
+| `$lotl-review` | Review the current architecture and publish anchored findings. |
+| `$lotl-catalogue` | Create or update the project semantic catalogue and verify the result. |
+
+Open **Sketches → Refresh** in LOTL to see the published result.
+Review catalogue results in **Settings →
 Catalogues**, or use **System → Catalogue setup → Check setup** to load the
 latest analysis. This uses the same connector and project permission. If you
 installed an older copy of the skill, update that `SKILL.md` from this repo
@@ -51,6 +59,5 @@ already sent to the server.
 
 See the official [Codex MCP guide](https://developers.openai.com/codex/mcp)
 and [skills guide](https://developers.openai.com/codex/skills) for the CLI and
-skill locations. To uninstall, remove the `lotl-sketch` skill link or folder
-if you no longer want it, and use
+skill locations. To uninstall, remove the skill links or folders and use
 `codex mcp remove lotl` if that entry is no longer needed.

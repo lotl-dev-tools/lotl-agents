@@ -1,0 +1,6 @@
+interface:
+  display_name: "LOTL Catalogue"
+  short_description: "Set up the open project's semantic catalogue"
+  default_prompt: "Use $lotl-catalogue to classify the external calls in the open project's catalogue."
+policy:
+  allow_implicit_invocation: false
