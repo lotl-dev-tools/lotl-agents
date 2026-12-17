@@ -13,6 +13,8 @@ Use `lotl_graph_context` on the connected LOTL Desktop project for the current b
 
 Keep `documents`, `relationships` and `changes` as maps keyed by local ID. A proposed file entry looks like `"orders":{"logical_path":"orders.py","language":"python"}`. Use notes for responsibilities.
 
+When graph context advertises `synthetic_containment`, give every nested proposed definition a `parent` equal to the enclosing object's local ID. For a class keyed `manager`, put `"parent":"manager"` on each constructor and method, including static methods. Keep the same `document` on both objects. Omit `parent` on top-level definitions. Check ownership separately from dependencies. A receiver or type link alone does not express containment. Include every intended method in the visible set.
+
 **Recheck removals when expanding the outline.** Page through `lotl_graph_context` with `kind: "relationships"` for the affected files. Match each old import, call or reference to the proposed design, including callers of moved definitions. A new object or link leaves the old connections intact. Preserve unaffected uses, even when grouped with a removed one.
 
 For each obsolete use, anchor the exact relationship `target`. In `changes`, use `{"kind":"remove","target":{"anchor":"old-call"}}` or, for a one-to-one substitution, `{"kind":"replace","target":{"anchor":"old-call"},"replacement":{"component":"new-call"}}` where `new-call` names a proposed relationship. Include change IDs in `presentation.default_visible` and sort the entire list lexicographically without duplicates. Before submission, verify the outline’s removals are accounted for and report any missing anchors.
