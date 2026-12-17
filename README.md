@@ -41,14 +41,12 @@ and invoke a skill by name.
 | `$lotl-proposal` | Publish competing file-level plans for the same feature. |
 | `$lotl-walkthrough` | Publish an ordered walkthrough of a flow or proposal. |
 | `$lotl-review` | Review the current architecture and publish anchored findings. |
-| `$lotl-catalogue` | Create or update the project semantic catalogue and verify the result. |
+| `$lotl-catalogue` | Review every call initially, then all unmatched calls. Verify reusable API returns and operation decisions. |
 
 Open **Sketches → Refresh** in LOTL to see the published result.
-Review catalogue results in **Settings →
-Catalogues**, or use **System → Catalogue setup → Check setup** to load the
-latest analysis. This uses the same connector and project permission. If you
-installed an older copy of the skill, update that `SKILL.md` from this repo
-and start a new agent session; LOTL will not overwrite a modified skill.
+Review catalogue results in **Settings → Catalogues**. This uses the same connector and project permission. If you
+installed an older copy of the skill, update the skill folder including its references and start a new agent session.
+LOTL preserves locally modified skills.
 Only the owner can import user-wide rules in the app. The agent can read those
 rules in the current project context, but cannot write or enable them.
 
