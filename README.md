@@ -4,18 +4,39 @@ LOTL skills work with the scanned project you are viewing in LOTL Desktop. The d
 checks your project’s **Allow agent access** policy and talks to the hosted API
 using its own signed-in session. Existing manual MCP tokens still work.
 
-## Set up Codex on Linux
+## Connect a coding agent on Linux
 
-You need a LOTL Desktop build with `--agent-stdio` and a hosted beta that
-supports the desktop connection. Neither a skill install nor local setup
-grants a beta account.
+Install the CLI for Codex, Claude Code or OpenCode and set up its account as usual.
+Open LOTL Desktop and select **Connect** for that client on the home screen or
+in **Settings → Agents**. You can connect several clients independently.
+**Check again** refreshes detection. Desktop never installs the agent itself.
 
-On a compatible installed desktop package, choose **Connect Codex** when LOTL
-first opens, or go to **Settings → Desktop → Agent setup**. This installs the bundled
-skills and registers the connector. Project access is controlled in LOTL Desktop.
-Setup preserves customized skills and existing connector configurations.
+Each connection adds the six skills and registers `lotl` in the agent's user
+configuration. The shared connector lives in `$XDG_DATA_HOME/lotl/bin/lotl-mcp`
+(normally `~/.local/share/lotl/bin/lotl-mcp`). AppImage users can move or replace
+the image after setup. Keep Desktop open in the same Linux user session.
 
-For manual setup, from a checkout you intend to keep:
+| Client | Default personal skills | User configuration |
+| --- | --- | --- |
+| Codex | `~/.agents/skills` | `~/.codex/config.toml` |
+| Claude Code | `~/.claude/skills` | `~/.claude.json` and `~/.claude/settings.json` |
+| OpenCode | `~/.config/opencode/skills` | `~/.config/opencode/opencode.json` or `opencode.jsonc` |
+
+**Automatically approve sketch publishing** starts checked for new connections.
+It covers the `lotl_submit_sketch` tool, including walkthroughs, across agent-enabled
+projects. Clear it to request review through the client. Other agent policies can
+still require approval or prevent a submission. Catalogue permissions are unchanged.
+
+After an upgrade use **Update setup** to refresh the connector and bundled skills.
+Existing Desktop launcher registrations in Codex can migrate through **Connect Codex**.
+Setup stops on conflicting servers or customized skills. You can change the approval
+setting separately with **Save changes**. Restart the agent session after changes.
+**Disconnect** removes the registration and its sketch rule. Close existing sessions
+to end their access. Installed skills and the shared connector stay on disk.
+
+## Manual Codex setup
+
+From a checkout you intend to keep:
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
@@ -31,8 +52,9 @@ points to before replacing it. This version communicates only within the same
 Linux user session; it is not a remote MCP URL.
 
 Open a scanned project in LOTL Desktop with its local checkout attached and
-enable agent access there or via the desktop default. Start a new Codex session
-and invoke a skill by name.
+enable agent access there or via the desktop default. Start a new client session.
+Use `$lotl-sketch` in Codex, `/lotl-sketch` in Claude Code, or ask OpenCode to
+use the `lotl-sketch` skill. The same names work for the other operations.
 
 | Codex invocation | Result |
 | --- | --- |
